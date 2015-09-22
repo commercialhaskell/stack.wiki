@@ -1,4 +1,4 @@
-### Please note, this Wiki is deprecated, please submit any further changes via pull requests to documentation under /doc in the main repository.
+### Please note, most documentation is now part of the repository itself at https://github.com/commercialhaskell/stack/tree/master/doc.
 
 New users:
 
@@ -8,8 +8,8 @@ New users:
 
 More detailed documents:
 
-* [[Architecture]]: for people curious about the internals, wanting to use stack in unusual ways, or wanting to get involved deeply in the codebase
-* [[stack.yaml]]: Reference documentation for writing `stack.yaml` files.
-* [[Build command]]: covers the syntax of the build command and the command line targets
+* [Architecture](https://github.com/commercialhaskell/stack/blob/master/doc/architecture.md): for people curious about the internals, wanting to use stack in unusual ways, or wanting to get involved deeply in the codebase
+* [stack.yaml](https://github.com/commercialhaskell/stack/blob/master/doc/yaml_configuration.md): Reference documentation for writing `stack.yaml` files.
+* [Build command](https://github.com/commercialhaskell/stack/blob/master/doc/build_command.md): covers the syntax of the build command and the command line targets
 
-There's also the [[FAQ]] which will likely have something for everyone, and the [[Downloads]] page (which is linked from the README).
+There's also the [FAQ](https://github.com/commercialhaskell/stack/blob/master/doc/faq.md) which will likely have something for everyone, and the [Downloads](https://github.com/commercialhaskell/stack/blob/master/doc/install_and_upgrade.md) page (which is linked from the README).
