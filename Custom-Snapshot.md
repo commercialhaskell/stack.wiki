@@ -4,8 +4,7 @@
 dragons fly out of your nose!  Create a new one!
 
 Exception:
-* you're just adding a new package
-* ?
+* only adding a new package
 
 ## Overview
 
