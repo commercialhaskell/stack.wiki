@@ -1,8 +1,8 @@
 # Stack & GHCJS
 
-To set up and use GHCJS with stack, you should place GHCJS `resolver` in your `stack.yaml` (see instructions for [old base](#ghcjs-old-base) and [`master` (a.k.a. improved base)](#ghcjs-master-aka-improved-base)).  Stack will then use GHCJS for most commands, with exception for `ghc`, `runghc` and `ide`.  Support for `ghc` and `runghc` will likely be added before the next release - see [#1054](https://github.com/commercialhaskell/stack/issues/1054).
+To set up and use GHCJS with stack, you should place GHCJS `resolver` in your `stack.yaml` (see instructions for [old base](#ghcjs-old-base) and [`master` - a.k.a. improved base](#ghcjs-master-aka-improved-base)).  Once this has been done, Stack will use GHCJS for most commands, with the exception of  `ghc`, `runghc` and `ide`.  (Support for `ghc` and `runghc` will likely be added before the next release - see [#1054](https://github.com/commercialhaskell/stack/issues/1054)).
 
-Then, after creating a `stack.yaml` which specifies usage of ghcjs (see below), you can have Stack automatically set up and boot GHCJS. Stack must be newer than `0.1.6`:
+After creating a `stack.yaml`, which specifies that ghcjs is to be used (see below), you can have Stack automatically set up and boot GHCJS. Stack must be newer than `0.1.6`:
 
 ```
 $ stack setup
