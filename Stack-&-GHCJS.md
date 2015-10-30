@@ -2,21 +2,33 @@
 
 To set up and use GHCJS with stack, you should place GHCJS `resolver` in your `stack.yaml` (see instructions for [old base](#ghcjs-old-base) and [`master` (a.k.a. improved base)](#ghcjs-master-aka-improved-base)).  Stack will then use GHCJS for most commands, with exception for `ghc`, `runghc` and `ide`.  Support for `ghc` and `runghc` will likely be added before the next release - see [#1054](https://github.com/commercialhaskell/stack/issues/1054).
 
-In order for `stack setup` to work, you need to use a newer version than `0.1.5.0`.  Currently, that's the most recent version, so you'll need to use the most recent development version:
-
-```
-$ stack upgrade --git
-```
-
-Or use some other version of stack after [#1083](https://github.com/commercialhaskell/stack/pull/1083) was merged.
-
-Then, you can have Stack automatically set up and boot GHCJS:
+Then, after creating a `stack.yaml` which specifies usage of ghcjs (see below), you can have Stack automatically set up and boot GHCJS. Stack must be newer than `0.1.6`:
 
 ```
 $ stack setup
 ```
 
 (this will take a long time)
+
+## Using a stackage snapshot
+
+The configurations below use a compiler resolver, which means that you can't use packages from a stackage snapshot.  The latest development version (which will probably be released as `0.1.7`) also supports using GHCJS with a stackage snapshot, via a `compiler` field.  To use the latest development version, do the following:
+
+```
+$ stack upgrade --git
+```
+
+For example, the old-base configuration looks like this:
+
+```yaml
+resolver: lts-3.10
+compiler: ghcjs-0.1.0.20150924_ghc-7.10.2
+compiler-check: match-exact
+```
+
+You can also build existing stack projects which target GHC and instead build them with GHCJS.  To do this, invoke stack like this: `stack build --compiler ghcjs-0.1.0.20150924_ghc-7.10.2`
+
+## Example Configurations
 
 ### GHCJS (old base)
 
