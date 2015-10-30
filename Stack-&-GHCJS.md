@@ -54,7 +54,7 @@ setup-info:
 ```
 
 or for the 2015-10-29 master branch 
-```
+```yaml
 resolver: ghcjs-0.2.0.20151029_ghc-7.10.2
 compiler-check: match-exact
 setup-info:
