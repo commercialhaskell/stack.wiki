@@ -38,18 +38,22 @@ Once this change is approved and merged, make a separate task for creating a new
 
   3. Build and test everything via `stack test`.
 
-  4. create a new stack snapshot .yaml file with a different name from the last resolver
+  4. Create a new stack snapshot .yaml file with a different name from the last resolver
 
-  5. copy the lts constraints from stackage into the yaml file. You can take the cabal.config from stackage for example, but you will need to remove the packages whose version is 'installed').
+  5. Copy the lts constraints from stackage into the yaml file. You can take the cabal.config from stackage for example, but you will need to remove the packages whose version is 'installed').
 
-  6. generate the extra-dependencies packages constraints, and put those at the top of the package list
+  6. Generate the extra-dependencies packages constraints, and put those at the top of the package list
 
-         stack exec -- ghc-pkg list $(stack exec -- ghc-pkg list | egrep 'stack-work' | sed 's/:$//' | sed 's/^/-f /' | xargs) | sed 's/^   /  -/'
+        stack exec -- ghc-pkg list $(stack exec -- ghc-pkg list | egrep 'stack-work' | sed 's/:$//' | sed 's/^/-f /' | xargs) | sed 's/^   /  -/'
 
   7. Make sure there are no packages that come from the "packages" section of your stack.yaml
 
-  8. remove any packages from the lts constraints that are also in the extra-dependencies constraints
+  8. Remove any packages from the lts constraints that are also in the extra-dependencies constraints
 
-  9. Update stack.yaml to use the new resolver and make sure it all compiles
+  9. Update stack.yaml to use the new resolver and make sure it all compiles:
+
+        resolver:
+          name: your-snapshot
+          location: "./your-snapshot.yaml"
 
   10. Wipe out old custom snapshots to free disk space
