@@ -1,26 +1,11 @@
 # Stack & GHCJS
 
-To set up and use GHCJS with stack, you should place GHCJS `resolver` in your project's `stack.yaml` (see instructions for [old base](#ghcjs-old-base) and [`master` - a.k.a. improved base](#ghcjs-master-aka-improved-base)).  Once this has been done, Stack will use GHCJS for most commands, with the exception of  `ghc`, `runghc` and `ide`.  (Support for `ghc` and `runghc` will likely be added before the next release - see [#1054](https://github.com/commercialhaskell/stack/issues/1054)).
+To use GHCJS with stack `>= 0.1.8`, place a GHCJS version in the [`compiler`](https://github.com/commercialhaskell/stack/blob/master/doc/yaml_configuration.md#compiler) field of `stack.yaml`.  After this, all stack commands should work with GHCJS, except for `ide`.  In particular:
 
-After creating a `stack.yaml`, which specifies that ghcjs is to be used (see below), you can have Stack automatically set up and boot GHCJS. Stack must be newer than `0.1.6`:
+* `stack setup` will install GHCJS from source and boot it, which takes a long time.
+* `stack build` will compile your code to JavaScript.  In particular, the generated code for an executable ends up in `$(stack path --local-install-root)/bin/EXECUTABLE.jsexe/all.js` (bash syntax, where `EXECUTABLE` is the name of your executable).
 
-```
-$ stack setup
-```
-
-(this will take a long time)
-
-## Using a stackage snapshot
-
-The configurations below use a compiler resolver, which means that you can't use packages from a stackage snapshot.  Version `0.1.8` and later also supports using GHCJS with a stackage snapshot, via a `compiler` field.  For example, using the old-base configuration with a stackage snapshot looks like this:
-
-```yaml
-resolver: lts-3.10
-compiler: ghcjs-0.1.0.20150924_ghc-7.10.2
-compiler-check: match-exact
-```
-
-You can also build existing stack projects which target GHC, and instead build them with GHCJS.  To do this, invoke stack like this: `stack build --compiler ghcjs-0.1.0.20150924_ghc-7.10.2`
+You can also build existing stack projects which target GHC, and instead build them with GHCJS.  For example: `stack build --compiler ghcjs-0.1.0.20150924_ghc-7.10.2`
 
 ## Example Configurations
 
@@ -29,7 +14,7 @@ You can also build existing stack projects which target GHC, and instead build t
 You can use this resolver for GHCJS (old base) in your `stack.yaml`:
 
 ```yaml
-resolver: ghcjs-0.1.0.20150924_ghc-7.10.2
+compiler: ghcjs-0.1.0.20150924_ghc-7.10.2
 compiler-check: match-exact
 ```
 
@@ -38,7 +23,7 @@ compiler-check: match-exact
 To use the master branch, a.k.a improved base, add the following to your `stack.yaml`:
 
 ```yaml
-resolver: ghcjs-0.2.0.20151001_ghc-7.10.2
+compiler: ghcjs-0.2.0.20151001_ghc-7.10.2
 compiler-check: match-exact
 setup-info:
   ghcjs:
@@ -49,7 +34,7 @@ setup-info:
 
 or for the 2015-10-29 master branch 
 ```yaml
-resolver: ghcjs-0.2.0.20151029_ghc-7.10.2
+compiler: ghcjs-0.2.0.20151029_ghc-7.10.2
 compiler-check: match-exact
 setup-info:
   ghcjs:
@@ -63,7 +48,33 @@ setup-info:
 In order to use a GHCJS installed on your path, just add the following to your `stack.yaml`:
 
 ```yaml
-resolver: ghcjs-0.2.0_ghc-7.10.2
+compiler: ghcjs-0.2.0_ghc-7.10.2
 ```
 
 (Or, `ghcjs-0.1.0_ghc-7.10.2` if you are working with an older version)
+
+## Project with both client and server
+
+For projects with both a server and client, the recommended project organization is to put one or both of your `stack.yaml` files in sub-directories.  This way, you can use the current working directory to specify whether you're working on the client or server.  This will also allow more straightforward editor tooling, once projects like `ghc-mod` and `haskell-ide-engine` support GHCJS.
+
+For example, here's what a script for building both client and server looks like:
+
+```bash
+#!/bin/bash
+
+# Build the client
+stack build --stack-yaml=client/stack.yaml
+
+# Copy over the javascript
+rm -f server/static/all.js
+cp $(stack path --stack-yaml=client/stack.yaml --local-install-root)/bin/client.jsexe/all.js server/static/all.js
+
+# Build the server
+stack build --stack-yaml=server/stack.yaml
+```
+
+You can also put both the yaml files in the same directory, and have e.g. `ghcjs-stack.yaml`, but this won't work well with editor integrations.
+
+## Using stack without a snapshot
+
+If you don't want to use a snapshot, instead place the ghcjs version in the `resolver` field of your `stack.yaml`.  This is also necessary when using stack `< 0.1.8`.
