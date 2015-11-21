@@ -12,13 +12,7 @@ $ stack setup
 
 ## Using a stackage snapshot
 
-The configurations below use a compiler resolver, which means that you can't use packages from a stackage snapshot.  The latest development version (which will probably be released as `0.1.7`) also supports using GHCJS with a stackage snapshot, via a `compiler` field.  To use the latest development version, do the following:
-
-```
-$ stack upgrade --git
-```
-
-For example, the old-base configuration looks like this:
+The configurations below use a compiler resolver, which means that you can't use packages from a stackage snapshot.  Version `0.1.8` and later also supports using GHCJS with a stackage snapshot, via a `compiler` field.  For example, using the old-base configuration with a stackage snapshot looks like this:
 
 ```yaml
 resolver: lts-3.10
@@ -26,7 +20,7 @@ compiler: ghcjs-0.1.0.20150924_ghc-7.10.2
 compiler-check: match-exact
 ```
 
-You can also build existing stack projects which target GHC and instead build them with GHCJS.  To do this, invoke stack like this: `stack build --compiler ghcjs-0.1.0.20150924_ghc-7.10.2`
+You can also build existing stack projects which target GHC, and instead build them with GHCJS.  To do this, invoke stack like this: `stack build --compiler ghcjs-0.1.0.20150924_ghc-7.10.2`
 
 ## Example Configurations
 
