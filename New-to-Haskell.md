@@ -1,5 +1,5 @@
 This page has mostly been superseded by [the stack
-guide](https://github.com/commercialhaskell/stack/blob/master/doc/GUIDE.md). We may
+guide](http://docs.haskellstack.org/en/stable/GUIDE.html). We may
 remove this content in the future, but it is kept for now.
 
 ## Terminology
