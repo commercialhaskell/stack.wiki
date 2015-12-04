@@ -1,6 +1,6 @@
 # Travis
 
-For many use cases, the [Travis caching section of the user guide](https://github.com/commercialhaskell/stack/blob/master/doc/GUIDE.md#travis-with-caching) will be sufficient.
+For many use cases, the [Travis caching section of the user guide](http://docs.haskellstack.org/en/stable/GUIDE.html#travis-with-caching) will be sufficient.
 
 This page documents how to use stack on [travis](https://travis-ci.org/). We assume you have basic familiarity with travis. 
 
