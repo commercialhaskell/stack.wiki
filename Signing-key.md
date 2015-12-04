@@ -1,1 +1,1 @@
-[This page has been moved to the repo](https://github.com/commercialhaskell/stack/blob/master/doc/SIGNING_KEY.md)
+[This page has been moved to the documentation site](http://docs.haskellstack.org/en/stable/SIGNING_KEY.html)
