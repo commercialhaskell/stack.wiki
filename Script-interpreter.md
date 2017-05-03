@@ -1,5 +1,5 @@
 This page has mostly been superseded by [the stack
-guide](http://docs.haskellstack.org/en/stable/GUIDE.html#ghc-runghc). We may
+guide](https://docs.haskellstack.org/en/stable/GUIDE/#script-interpreter). We may
 remove this content in the future, but it is kept for now.
 
 You can use stack as a script interpreter.  Here is an example that uses the [turtle](http://www.stackage.org/package/turtle) package:
