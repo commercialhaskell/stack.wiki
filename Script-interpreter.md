@@ -6,7 +6,7 @@ You can use stack as a script interpreter.  Here is an example that uses the [tu
 
 ```haskell
 #!/usr/bin/env stack
--- stack --resolver lts-2.9 --install-ghc runghc --package turtle
+-- stack --resolver lts-9.13 --install-ghc runghc --package turtle
 {-# LANGUAGE OverloadedStrings #-}
 import Turtle
 main = echo "Hello World!"
