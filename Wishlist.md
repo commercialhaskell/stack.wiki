@@ -1,5 +1,7 @@
 This page collects wishlist items people would like to see implemented in Stack. Feel free to add items below.
 
+__NOTE__ This page is a bit of an experiment. If it turns out to be too unmanageable keeping the wishlist in a Wiki, we may elect to move to a document inside the repo in the future.
+
 * `stack rm` command https://github.com/commercialhaskell/stack/issues/133
 * Store "stack-path" files in directories that have been shortened with SHAs [#1173](https://github.com/commercialhaskell/stack/issues/1173)
 * Stack cmd to produce docset(s) for https://kapeli.com/dash or http://zealdocs.org/ [#491](https://github.com/commercialhaskell/stack/issues/491)
