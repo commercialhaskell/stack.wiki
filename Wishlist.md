@@ -6,3 +6,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * Store "stack-path" files in directories that have been shortened with SHAs [#1173](https://github.com/commercialhaskell/stack/issues/1173)
 * Stack cmd to produce docset(s) for https://kapeli.com/dash or http://zealdocs.org/ [#491](https://github.com/commercialhaskell/stack/issues/491)
 * stack init should use a user configurable snapshot setting as a default [#1590](https://github.com/commercialhaskell/stack/issues/1590)
+* Support cabal.project files [#4571](https://github.com/commercialhaskell/stack/issues/4571)
