@@ -8,3 +8,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * stack init should use a user configurable snapshot setting as a default [#1590](https://github.com/commercialhaskell/stack/issues/1590)
 * Support cabal.project files [#4571](https://github.com/commercialhaskell/stack/issues/4571)
 * Pass --depth 1 to git [#4345](https://github.com/commercialhaskell/stack/issues/4345)
+* Feature request: Option to make a compiler available for all users [#3935](https://github.com/commercialhaskell/stack/issues/3935)
