@@ -10,3 +10,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * Pass --depth 1 to git [#4345](https://github.com/commercialhaskell/stack/issues/4345)
 * Feature request: Option to make a compiler available for all users [#3935](https://github.com/commercialhaskell/stack/issues/3935)
 * build GHC from source if bindist not available [#4637](https://github.com/commercialhaskell/stack/issues/4637)
+* "mingw" top-level field in YAML similar to "nix" [#3933](https://github.com/commercialhaskell/stack/issues/3933)
