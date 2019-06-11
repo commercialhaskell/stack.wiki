@@ -13,3 +13,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * "mingw" top-level field in YAML similar to "nix" [#3933](https://github.com/commercialhaskell/stack/issues/3933)
 * Enable copying test binaries to a canonical location [#4654](https://github.com/commercialhaskell/stack/issues/4654)
 * Follow the XDG Base Directory Specification [#4243](https://github.com/commercialhaskell/stack/issues/4243)
+* Add `stack build --prefix` option: a post-build step that rebuilds the targets with a cabal configure --prefix= option in a separate dist directory [#848](https://github.com/commercialhaskell/stack/issues/848) 
