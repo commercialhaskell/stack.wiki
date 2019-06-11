@@ -12,3 +12,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * build GHC from source if bindist not available [#4637](https://github.com/commercialhaskell/stack/issues/4637)
 * "mingw" top-level field in YAML similar to "nix" [#3933](https://github.com/commercialhaskell/stack/issues/3933)
 * Enable copying test binaries to a canonical location [#4654](https://github.com/commercialhaskell/stack/issues/4654)
+* Follow the XDG Base Directory Specification [#4243](https://github.com/commercialhaskell/stack/issues/4243)
