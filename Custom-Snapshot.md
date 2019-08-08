@@ -1,1 +1,1 @@
-[**This page has been moved to the documentation site**](https://docs.haskellstack.org/en/stable/custom_snapshot/)
+[**This page has been moved to the documentation site**](https://docs.haskellstack.org/en/stable/pantry/#snapshots)
