@@ -15,3 +15,4 @@ __NOTE__ This page is a bit of an experiment. If it turns out to be too unmanage
 * Follow the XDG Base Directory Specification [#4243](https://github.com/commercialhaskell/stack/issues/4243)
 * Add `stack build --prefix` option: a post-build step that rebuilds the targets with a cabal configure --prefix= option in a separate dist directory [#848](https://github.com/commercialhaskell/stack/issues/848) 
 * Show progress for downloading index [#4064](https://github.com/commercialhaskell/stack/issues/4064)
+* `stack upload` for package candidates [#5032](https://github.com/commercialhaskell/stack/issues/5032)
