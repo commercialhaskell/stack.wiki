@@ -30,3 +30,4 @@ free to add items below.
   [#4064](https://github.com/commercialhaskell/stack/issues/4064)
 * `stack upload` for package candidates
   [#5032](https://github.com/commercialhaskell/stack/issues/5032)
+* `stack install PACKAGE-VERSION` (external package) should pick a snapshot that actually contains version `VERSION` of the package `PACKAGE` [#6068](https://github.com/commercialhaskell/stack/issues/6068)
